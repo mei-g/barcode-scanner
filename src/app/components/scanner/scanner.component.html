@@ -1,0 +1,92 @@
+<!-- Browser not supported -->
+@if (!browserSupported()) {
+  <div class="status-screen status-screen--error" role="alert">
+    <div class="status-icon">⚠️</div>
+    <h2>Browser Not Supported</h2>
+    @if (!wasmSupported) {
+      <p>This application requires <strong>WebAssembly</strong> support. Please use a modern browser such as Chrome, Firefox, Safari, or Edge.</p>
+    } @else {
+      <p>This application requires access to your device camera via the <strong>MediaDevices API</strong>. Please use a modern browser such as Chrome, Firefox, Safari, or Edge.</p>
+    }
+  </div>
+}
+
+<!-- Decoder error -->
+@if (browserSupported() && decoderState() === 'error') {
+  <div class="status-screen status-screen--error" role="alert">
+    <div class="status-icon">❌</div>
+    <h2>Decoder Failed to Load</h2>
+    <p>{{ decoderError() }}</p>
+    <button class="btn btn--primary" (click)="retryDecoder()">Retry</button>
+  </div>
+}
+
+<!-- Loading -->
+@if (browserSupported() && isLoading()) {
+  <div class="status-screen" role="status" aria-live="polite">
+    <div class="spinner" aria-hidden="true"></div>
+    <p>{{ decoderState() === 'loading' ? 'Loading barcode decoder…' : 'Starting camera…' }}</p>
+  </div>
+}
+
+<!-- Main scanner UI -->
+@if (browserSupported() && decoderState() === 'ready' && !isLoading()) {
+  <div class="scanner-layout">
+
+    <!-- Latest result banner -->
+    @if (latestResult(); as result) {
+      <div class="result-banner" role="region" aria-label="Latest scan result" aria-live="polite">
+        <span class="result-banner__type">{{ result.typeName }}</span>
+        @if (result.isUrl) {
+          <a class="result-banner__value result-banner__value--link"
+             [href]="result.value"
+             target="_blank"
+             rel="noopener noreferrer">
+            {{ result.value }}
+          </a>
+        } @else {
+          <span class="result-banner__value">{{ result.value }}</span>
+        }
+      </div>
+    }
+
+    <!-- Camera viewport -->
+    <div class="viewport" [class.viewport--error]="cameraState() === 'error'">
+
+      @if (cameraState() === 'error') {
+        <div class="camera-error" role="alert">
+          <div class="status-icon">📷</div>
+          <p>{{ cameraError() }}</p>
+          <button class="btn btn--primary" (click)="restartCamera()">Restart Camera</button>
+        </div>
+      }
+
+      @if (cameraState() === 'active') {
+        <video
+          #videoEl
+          class="viewport__video"
+          autoplay
+          playsinline
+          muted
+          aria-label="Camera feed"
+          (resize)="onVideoResize()">
+        </video>
+
+        <!-- Hidden canvas used for frame capture -->
+        <canvas #canvasEl class="viewport__canvas--hidden" aria-hidden="true"></canvas>
+
+        <!-- SVG overlay for bounding polygon -->
+        <app-overlay
+          class="viewport__overlay"
+          [polygon]="detectedPolygon()"
+          [videoWidth]="videoWidth()"
+          [videoHeight]="videoHeight()">
+        </app-overlay>
+      }
+    </div>
+
+    <!-- Scan history -->
+    <app-history-list></app-history-list>
+
+  </div>
+}

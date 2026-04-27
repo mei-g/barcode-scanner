@@ -1,0 +1,16 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  [attr.viewBox]="viewBox()"
+  preserveAspectRatio="xMidYMid slice"
+  aria-hidden="true">
+
+  @if (hasPolygon()) {
+    <polygon
+      [attr.points]="pointsAttr()"
+      fill="rgba(76, 175, 80, 0.15)"
+      stroke="#4caf50"
+      stroke-width="3"
+      stroke-linejoin="round">
+    </polygon>
+  }
+</svg>

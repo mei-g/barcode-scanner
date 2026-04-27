@@ -1,0 +1,51 @@
+<section class="history" aria-label="Scan history">
+  <div class="history__header">
+    <h2 class="history__title">History</h2>
+    @if (!isEmpty()) {
+      <button class="btn btn--ghost" (click)="clearHistory()" aria-label="Clear scan history">
+        Clear
+      </button>
+    }
+  </div>
+
+  @if (isEmpty()) {
+    <p class="history__empty">No scans yet. Point the camera at a barcode or QR code.</p>
+  } @else {
+    <ul class="history__list" role="list">
+      @for (entry of history(); track entry.id) {
+        <li class="history__item" role="listitem">
+          <button
+            class="history__item-btn"
+            (click)="selectEntry(entry)"
+            [attr.aria-label]="'View scan: ' + entry.value">
+            <span class="history__item-type">{{ entry.typeName }}</span>
+            <span class="history__item-value">{{ entry.value }}</span>
+            <span class="history__item-time">{{ entry.timestamp | date:'HH:mm:ss' }}</span>
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</section>
+
+<!-- Detail modal -->
+@if (selectedEntry(); as entry) {
+  <div class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Scan detail" (click)="closeDetail()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal__header">
+        <span class="modal__type">{{ entry.typeName }}</span>
+        <button class="btn btn--ghost modal__close" (click)="closeDetail()" aria-label="Close detail">✕</button>
+      </div>
+      <div class="modal__body">
+        @if (entry.isUrl) {
+          <a class="modal__link" [href]="entry.value" target="_blank" rel="noopener noreferrer">
+            {{ entry.value }}
+          </a>
+        } @else {
+          <p class="modal__value">{{ entry.value }}</p>
+        }
+        <p class="modal__time">Scanned at {{ entry.timestamp | date:'HH:mm:ss' }}</p>
+      </div>
+    </div>
+  </div>
+}

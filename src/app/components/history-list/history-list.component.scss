@@ -1,0 +1,192 @@
+:host {
+  display: block;
+  flex: 1;
+  overflow: hidden;
+}
+
+// ── History section ──────────────────────────────────────────────────────────
+.history {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #141414;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #2a2a2a;
+    flex-shrink: 0;
+  }
+
+  &__title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #888;
+    margin: 0;
+  }
+
+  &__empty {
+    padding: 2rem 1rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #555;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    flex: 1;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  &__item {
+    border-bottom: 1px solid #1e1e1e;
+  }
+
+  &__item-btn {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 52px;
+    padding: 0.6rem 1rem;
+    background: transparent;
+    border: none;
+    color: #f0f0f0;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.1s;
+
+    &:active { background: #1e1e1e; }
+  }
+
+  &__item-type {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4caf50;
+    white-space: nowrap;
+  }
+
+  &__item-value {
+    font-size: 0.85rem;
+    color: #d0d0d0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__item-time {
+    font-size: 0.7rem;
+    color: #555;
+    white-space: nowrap;
+  }
+}
+
+// ── Buttons ──────────────────────────────────────────────────────────────────
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.4rem 0.9rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s;
+
+  &:active { opacity: 0.7; }
+
+  &--ghost {
+    background: transparent;
+    color: #e57373;
+    border: 1px solid #e57373;
+  }
+}
+
+// ── Modal ────────────────────────────────────────────────────────────────────
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 100;
+  padding: 0;
+}
+
+.modal {
+  background: #1e1e1e;
+  border-radius: 16px 16px 0 0;
+  width: 100%;
+  max-width: 480px;
+  padding: 1.25rem 1rem 2rem;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+
+  &__type {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #4caf50;
+  }
+
+  &__close {
+    color: #888;
+    border-color: #444;
+    padding: 0.3rem 0.6rem;
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  &__value {
+    font-size: 1rem;
+    color: #f0f0f0;
+    word-break: break-all;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  &__link {
+    font-size: 1rem;
+    color: #64b5f6;
+    word-break: break-all;
+    line-height: 1.5;
+    text-decoration: underline;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  &__time {
+    font-size: 0.8rem;
+    color: #666;
+    margin: 0;
+  }
+}
