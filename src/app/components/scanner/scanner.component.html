@@ -33,6 +33,31 @@
 @if (browserSupported() && decoderState() === 'ready' && !isLoading()) {
   <div class="scanner-layout">
 
+    <!-- Toolbar -->
+    <div class="toolbar" role="toolbar" aria-label="Scanner controls">
+      <span class="toolbar__title">📷 Scanner</span>
+      <div class="toolbar__actions">
+        @if (cameraState() === 'idle') {
+          <button class="btn btn--start" (click)="startCamera()" aria-label="Start scanner">
+            <span class="btn__icon">▶</span> Start
+          </button>
+        }
+        @if (cameraState() === 'active' && scanning()) {
+          <button class="btn btn--stop" (click)="pauseScanning()" aria-label="Pause scanning">
+            <span class="btn__icon">⏸</span> Pause
+          </button>
+        }
+        @if (cameraState() === 'active' && !scanning()) {
+          <button class="btn btn--start" (click)="resumeScanning()" aria-label="Resume scanning">
+            <span class="btn__icon">▶</span> Resume
+          </button>
+          <button class="btn btn--stop" (click)="stopCamera()" aria-label="Stop camera">
+            <span class="btn__icon">⏹</span> Stop
+          </button>
+        }
+      </div>
+    </div>
+
     <!-- Latest result banner -->
     @if (latestResult(); as result) {
       <div class="result-banner" role="region" aria-label="Latest scan result" aria-live="polite">

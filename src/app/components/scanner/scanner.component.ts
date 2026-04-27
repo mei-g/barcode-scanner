@@ -42,6 +42,7 @@ export class ScannerComponent implements OnInit, OnDestroy {
   readonly detectedPolygon = signal<Point[]>([]);
   readonly videoWidth = signal(0);
   readonly videoHeight = signal(0);
+  readonly scanning = signal(false);
 
   readonly isLoading = computed(
     () => this.decoderState() === 'loading' || this.cameraState() === 'starting'
@@ -120,22 +121,37 @@ export class ScannerComponent implements OnInit, OnDestroy {
       video.play();
       this.videoWidth.set(video.videoWidth);
       this.videoHeight.set(video.videoHeight);
+      this.scanning.set(true);
       this.startFrameLoop();
     };
   }
 
   stopCamera(): void {
     this.stopFrameLoop();
+    this.scanning.set(false);
     if (this.stream) {
       this.stream.getTracks().forEach((t) => t.stop());
       this.stream = null;
     }
+    this.cameraState.set('idle');
+    this.detectedPolygon.set([]);
     if (this.clearOverlayTimer) clearTimeout(this.clearOverlayTimer);
+  }
+
+  pauseScanning(): void {
+    this.stopFrameLoop();
+    this.scanning.set(false);
+    this.detectedPolygon.set([]);
+  }
+
+  resumeScanning(): void {
+    if (this.cameraState() !== 'active') return;
+    this.scanning.set(true);
+    this.startFrameLoop();
   }
 
   restartCamera(): void {
     this.stopCamera();
-    this.cameraState.set('idle');
     this.startCamera();
   }
 
